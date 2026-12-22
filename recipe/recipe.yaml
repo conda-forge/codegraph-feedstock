@@ -13,13 +13,7 @@ source:
   sha256: 268bceedeac62d145b7ab62a4bab66baa8cf83ddaea12867d80db8af49fa8cec
 
 build:
-  number: 0
-  # Upstream issue #81: Node >=25 crashes codegraph (V8 turboshaft bug),
-  # so skip those pinned nodejs variants.
-  # Reference: https://github.com/conda-forge/codegraph-feedstock/pull/6#issuecomment-6211429111.
-  skip:
-    - match(nodejs, ">=25")
-
+  number: 1
 requirements:
   build:
     - ${{ stdlib('c') }}
