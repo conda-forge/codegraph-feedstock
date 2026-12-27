@@ -1,0 +1,30 @@
+Allow Node.js 26 while keeping the Node.js 25 guard.
+
+codegraph 1.6.7 exits when nodeMajor >= 25. Node 25's V8 crash is not
+contained by --liftoff-only; Node 26 can use the same Liftoff path as
+22 and 24. Block only major 25 and accept 26 in engines.node.
+
+Upstream: https://github.com/colbymchenry/codegraph/pull/3236
+Drop this patch when a release ships that change.
+
+--- a/src/bin/codegraph.ts	2026-11-30 09:08:57.000000000 -0600
++++ b/src/bin/codegraph.ts	2026-12-27 15:53:44.269294982 -0600
+@@ -114,7 +114,7 @@
+ // who patched V8 themselves or want to test a future fix.
+ const nodeVersion = process.versions.node;
+ const nodeMajor = parseInt(nodeVersion.split('.')[0] ?? '0', 10);
+-if (nodeMajor >= 25) {
++if (nodeMajor === 25) {
+   process.stderr.write(buildNode25BlockBanner(nodeVersion) + '\n');
+   if (!process.env.CODEGRAPH_ALLOW_UNSAFE_NODE) {
+     process.exit(1);
+--- a/package.json	2026-11-30 09:08:57.000000000 -0600
++++ b/package.json	2026-12-27 15:53:44.269515635 -0600
+@@ -70,6 +70,6 @@
+     "vitest": "^4.1.11"
+   },
+   "engines": {
+-    "node": ">=20.0.0 <25.0.0"
++    "node": ">=20.0.0 <25.0.0 || >=26.0.0"
+   }
+ }
